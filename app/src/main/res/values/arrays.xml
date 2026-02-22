@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="interested_in_options">
+        <item>SCHOOL</item>
+        <item>HOSTEL</item>
+        <item>BOTH</item>
+    </string-array>
+
+    <string-array name="class_seeking_options">
+        <item>Nursery</item>
+        <item>LKG</item>
+        <item>UKG</item>
+        <item>Class 1</item>
+        <item>Class 2</item>
+        <item>Class 3</item>
+        <item>Class 4</item>
+        <item>Class 5</item>
+        <item>Class 6</item>
+        <item>Class 7</item>
+        <item>Class 8</item>
+        <item>Class 9</item>
+        <item>Class 10</item>
+        <item>Class 11</item>
+        <item>Class 12</item>
+    </string-array>
+
+    <string-array name="follow_up_type_options">
+        <item>Call</item>
+        <item>Visit</item>
+        <item>WhatsApp</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="follow_up_outcome_options">
+        <item>Not reachable</item>
+        <item>Busy, call later</item>
+        <item>Interested</item>
+        <item>Visit planned</item>
+        <item>Fees query</item>
+        <item>Hostel query</item>
+        <item>Documents pending</item>
+        <item>Not interested (Lost)</item>
+        <item>Converted</item>
+    </string-array>
+
+    <string-array name="performance_role_options">
+        <item>ALL</item>
+        <item>FIELD_STAFF</item>
+        <item>SCHOOL_STAFF</item>
+    </string-array>
+
+    <string-array name="user_role_options">
+        <item>SCHOOL_STAFF</item>
+        <item>FIELD_STAFF</item>
+        <item>ADMIN</item>
+    </string-array>
+</resources>

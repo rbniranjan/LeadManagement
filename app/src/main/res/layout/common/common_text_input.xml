@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.DWPS.TextInputLayout"
+    android:id="@+id/til_input"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="@string/hint_enter_text">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/et_input"
+        style="@style/Widget.DWPS.TextInputEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:maxLength="50" />
+
+</com.google.android.material.textfield.TextInputLayout>

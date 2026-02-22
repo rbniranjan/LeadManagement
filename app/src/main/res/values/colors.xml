@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primaryGreen">#026A41</color>
+    <color name="darkGreen">#036237</color>
+    <color name="accentRed">#D53E37</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="surfaceWhite">#FFFFFF</color>
+    <color name="textPrimary">#1A1A1A</color>
+    <color name="textSecondary">#5C6760</color>
+    <color name="outlineGray">#D7DED9</color>
+    <color name="emptyStateIcon">#8FA99B</color>
+    <color name="overlayScrim">#B3FFFFFF</color>
+</resources>

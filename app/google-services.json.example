@@ -1,0 +1,22 @@
+{
+  "_comment_1": "Template placeholder only. This is NOT a real Firebase config.",
+  "_comment_2": "Download real google-services.json from Firebase Console and place it as app/google-services.json",
+  "_comment_3": "Do not commit app/google-services.json to Git.",
+  "project_info": {
+    "project_number": "YOUR_PROJECT_NUMBER",
+    "project_id": "YOUR_PROJECT_ID",
+    "storage_bucket": "YOUR_PROJECT_ID.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "YOUR_MOBILE_SDK_APP_ID",
+        "android_client_info": {
+          "package_name": "com.krishigyan.LeadManagement"
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+

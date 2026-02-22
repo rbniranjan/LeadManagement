@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthenticated() {
+      return isSignedIn();
+    }
+
+    function authLinkPath() {
+      return /databases/$(database)/documents/authLinks/$(request.auth.uid);
+    }
+
+    function hasAuthLink() {
+      return isAuthenticated() && exists(authLinkPath());
+    }
+
+    function authLinkData() {
+      return get(authLinkPath()).data;
+    }
+
+    function isLinkActive() {
+      return hasAuthLink()
+          && authLinkData().isActive == true
+          && authLinkData().isDeleted != true;
+    }
+
+    function currentRole() {
+      return isLinkActive() ? authLinkData().role : null;
+    }
+
+    function currentAppUserId() {
+      return isLinkActive() ? authLinkData().appUserId : null;
+    }
+
+    function isAdmin() {
+      return currentRole() == "ADMIN"
+          || (
+            isSignedIn()
+            && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "ADMIN"
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isDeleted != true
+          );
+    }
+
+    function isField() {
+      return currentRole() == "FIELD_STAFF";
+    }
+
+    function isSchool() {
+      return currentRole() == "SCHOOL_STAFF";
+    }
+
+    function phoneMatches(data) {
+      return request.auth.token.phone_number != null
+          && (data.phoneE164 == request.auth.token.phone_number
+              || data.phone == request.auth.token.phone_number);
+    }
+
+    function canAccessOwnUserDoc(data) {
+      return isAuthenticated()
+          && (
+            (currentAppUserId() != null && data.userId == currentAppUserId())
+            || data.firebaseUid == request.auth.uid
+            || phoneMatches(data)
+          );
+    }
+
+    function isTaskOwnedByField(taskServerId) {
+      return isField()
+          && taskServerId is string
+          && exists(/databases/$(database)/documents/tasks/$(taskServerId))
+          && get(/databases/$(database)/documents/tasks/$(taskServerId)).data.assignedToUserId == currentAppUserId();
+    }
+
+    match /authLinks/{firebaseUid} {
+      allow read: if isAuthenticated()
+          && (request.auth.uid == firebaseUid || isAdmin());
+
+      allow create, update: if isAuthenticated()
+          && request.auth.uid == firebaseUid
+          && request.resource.data.firebaseUid == request.auth.uid
+          && request.resource.data.appUserId is string
+          && (
+            request.resource.data.role == "ADMIN"
+            || request.resource.data.role == "SCHOOL_STAFF"
+            || request.resource.data.role == "FIELD_STAFF"
+          );
+
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isAdmin()
+          || (isSignedIn() && userId == request.auth.uid)
+          || (isSignedIn() && currentAppUserId() != null && userId == currentAppUserId());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /leads/{leadPhone} {
+      allow read: if isAdmin()
+          || isSchool()
+          || (isField() && resource.data.createdByUserId == currentAppUserId());
+
+      allow create: if isAdmin()
+          || isSchool()
+          || (isField() && request.resource.data.createdByUserId == currentAppUserId());
+
+      allow update, delete: if isAdmin()
+          || isSchool()
+          || (isField() && request.resource.data.createdByUserId == currentAppUserId());
+    }
+
+    match /students/{studentId} {
+      allow read: if isAdmin()
+          || isSchool()
+          || (isField() && resource.data.leadCreatedByUserId == currentAppUserId());
+
+      allow create, update, delete: if isAdmin()
+          || isSchool()
+          || (isField() && request.resource.data.leadCreatedByUserId == currentAppUserId());
+    }
+
+    match /followups/{followUpId} {
+      allow read: if isAdmin()
+          || isSchool()
+          || (isField() && resource.data.leadCreatedByUserId == currentAppUserId());
+
+      allow create, update, delete: if isAdmin()
+          || isSchool()
+          || (isField() && request.resource.data.leadCreatedByUserId == currentAppUserId());
+    }
+
+    match /tasks/{taskId} {
+      allow read: if isAdmin()
+          || (isField() && resource.data.assignedToUserId == currentAppUserId());
+
+      allow create, update, delete: if isAdmin()
+          || (isField() && request.resource.data.assignedToUserId == currentAppUserId());
+    }
+
+    match /taskStatusLogs/{logId} {
+      allow read: if isAdmin()
+          || (isField() && isTaskOwnedByField(resource.data.taskServerId));
+
+      allow create, update: if isAdmin()
+          || (isField() && isTaskOwnedByField(request.resource.data.taskServerId));
+
+      allow delete: if isAdmin()
+          || (isField() && isTaskOwnedByField(resource.data.taskServerId));
+    }
+  }
+}

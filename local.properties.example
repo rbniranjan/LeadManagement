@@ -1,0 +1,4 @@
+# Copy this file to `local.properties` (do not commit `local.properties`).
+# Example:
+sdk.dir=/path/to/Android/Sdk
+
